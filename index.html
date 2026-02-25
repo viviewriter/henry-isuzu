@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henry Isuzu – Isuzu Dealers</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e00000;
+    --dark-red: #b80000;
+    --light-red: #fff0f0;
+    --white: #ffffff;
+    --light: #f7f8fa;
+    --mid: #eef0f3;
+    --text: #2a2a2a;
+    --text-muted: #666;
+    --border: #e2e5ea;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    background: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red) !important;
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 3px;
+  }
+  .nav-cta:hover { background: var(--dark-red) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 40%, #fff0f0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30%; left: -10%;
+    width: 60%;
+    height: 100%;
+    background: radial-gradient(ellipse, rgba(224,0,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-stripe {
+    position: absolute;
+    top: 0; right: 0;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 30%, rgba(224,0,0,0.04) 100%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--light-red);
+    color: var(--red);
+    border: 1px solid rgba(224,0,0,0.2);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 0.95;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span { color: var(--red); }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    font-style: italic;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .btn {
+    padding: 14px 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all .2s;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--red); color: white; box-shadow: 0 4px 20px rgba(224,0,0,0.3); }
+  .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(224,0,0,0.35); }
+  .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .btn-white { background: white; color: var(--red); }
+  .btn-white:hover { background: var(--light-red); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    margin-top: 4rem;
+    animation: fadeUp 0.7s ease 0.4s both;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .stat {
+    text-align: center;
+    padding: 1.5rem 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #bbb;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ── SECTION COMMONS ── */
+  .section-tag {
+    display: inline-block;
+    color: var(--red);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--red);
+    padding-left: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+  .section-title span { color: var(--red); }
+
+  p { font-size: 1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1rem; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .pillar {
+    background: var(--light);
+    border-left: 3px solid var(--red);
+    padding: 16px 18px;
+    border-radius: 3px;
+  }
+  .pillar-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .pillar p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+  .about-card {
+    background: linear-gradient(135deg, var(--red), var(--dark-red));
+    border-radius: 8px;
+    padding: 3rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(224,0,0,0.25);
+  }
+  .about-card::before {
+    content: 'ISUZU';
+    position: absolute;
+    top: -10px; right: -10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.08);
+    letter-spacing: 5px;
+  }
+  .about-card-quote {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .about-card-quote em { color: rgba(255,255,255,0.7); font-style: normal; }
+  .about-card p { color: rgba(255,255,255,0.8); position: relative; z-index: 1; }
+  .about-contact { margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem; }
+  .about-contact p { color: rgba(255,255,255,0.7); font-size: 0.85rem; margin: 6px 0; }
+  .about-contact strong { color: white; }
+
+  /* ── VEHICLES ── */
+  .vehicles {
+    background: var(--light);
+    padding: 100px 5%;
+  }
+
+  .vehicles-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .vehicle-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .vehicle-card:first-child { grid-column: span 2; }
+
+  .vehicle-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    border-color: var(--red);
+  }
+
+  .vehicle-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f7f8fa, #eef0f3);
+    color: #bbb;
+    transition: all 0.3s;
+  }
+
+  .vehicle-card:first-child .vehicle-placeholder { aspect-ratio: 21/9; }
+  .vehicle-card:hover .vehicle-placeholder { background: linear-gradient(135deg, #fff5f5, #ffe8e8); }
+
+  .vehicle-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    transition: transform 0.3s;
+  }
+  .vehicle-card:hover .vehicle-icon { transform: scale(1.1); }
+
+  .vehicle-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ccc;
+    transition: color 0.3s;
+  }
+  .vehicle-card:hover .vehicle-label { color: var(--red); }
+
+  .vehicle-info {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .vehicle-info-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .vehicle-info-tag {
+    color: var(--red);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .why-item {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .why-item:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    transform: translateY(-4px);
+    border-color: rgba(224,0,0,0.2);
+  }
+  .why-item:hover::after { transform: scaleX(1); }
+
+  .why-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .why-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .why-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin: 0; }
+
+  /* ── FINANCE BANNER ── */
+  .finance {
+    background: linear-gradient(135deg, var(--red) 0%, var(--dark-red) 100%);
+    padding: 90px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .finance::before {
+    content: 'HIRE PURCHASE';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Oswald', sans-serif;
+    font-size: 9rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.05);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 10px;
+  }
+
+  .finance-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .finance p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 2rem; position: relative; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 100px 5%;
+    background: var(--light);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  input, select, textarea {
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(224,0,0,0.08);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+
+  .contact-info { margin-top: 2rem; }
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .info-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--light-red);
+    border: 1px solid rgba(224,0,0,0.15);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .info-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 3px;
+  }
+  .info-value { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #f0f2f5;
+    border-top: 2px solid var(--border);
+    color: var(--text-muted);
+    padding: 36px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 2px;
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-tagline { font-style: italic; color: var(--text-muted); font-size: 0.875rem; }
+  .footer-copy { font-size: 0.75rem; color: #aaa; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .vehicle-grid { grid-template-columns: 1fr; }
+    .vehicle-card:first-child { grid-column: span 1; }
+    .vehicle-card:first-child .vehicle-placeholder { aspect-ratio: 16/9; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat:last-child { border-bottom: none; }
+    .nav-links { display: none; }
+    .pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HENRY <span>ISUZU</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#vehicles">Vehicles</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#finance">Finance</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-badge">✦ Certified Isuzu Dealer</div>
+  <h1>Henry<br><span>Isuzu</span></h1>
+  <p class="hero-tagline">A partner that sells zero regrets</p>
+  <div class="hero-actions">
+    <a href="#vehicles" class="btn btn-primary">Browse Vehicles</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Isuzu Certified</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Regrets Sold</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">HP</div>
+      <div class="stat-label">Hire Purchase</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-title">Trusted <span>Isuzu</span> Dealers You Can Rely On</h2>
+    <p>Henry Isuzu is a premier Isuzu dealership offering an extensive range of vehicles — from powerful pickup trucks to heavy-duty commercial trucks. We pride ourselves on transparency, trust, and delivering vehicles that are tested and proven.</p>
+    <p>Whether you need a personal pickup, a passenger bus, or a commercial fleet, we have the right Isuzu for you — with flexible hire purchase options to make it happen.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-title">🤝 Isuzu Partners</div>
+        <p>Authorised Isuzu partnership & full dealer support.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">✅ Tested & Proven</div>
+        <p>Every vehicle is quality-checked before delivery.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">💰 Great Deals</div>
+        <p>Competitive pricing with hire purchase options.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">🎁 Isuzu Gives</div>
+        <p>Exclusive promotions and value-added packages.</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="about-card">
+      <div class="about-card-quote">"We do great deals — also in <em>hire purchase.</em>"</div>
+      <p>As your Isuzu Sales Executive, our team is committed to helping you find the perfect vehicle at the best possible terms. Drive away confident.</p>
+      <div class="about-contact">
+        <p><strong>📧</strong> henryisuzu1@gmail.com</p>
+        <p><strong>📞</strong> 0729283132</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VEHICLES -->
+<section class="vehicles" id="vehicles">
+  <div class="vehicles-header">
+    <div class="section-tag" style="border-left:none;border-right:3px solid var(--red);padding-left:0;padding-right:10px;">Our Range</div>
+    <h2 class="section-title">Built for Every <span>Road</span></h2>
+    <p style="max-width:500px;margin:0 auto;">From rugged D-Max pickups to dependable commercial trucks — engineered for performance, reliability, and value.</p>
+  </div>
+  <div class="vehicle-grid">
+    <div class="vehicle-card">
+      <div class="vehicle-placeholder">
+        <div class="vehicle-icon">🚚</div>
+        <div class="vehicle-label">Isuzu D-Max Pickup</div>
+      </div>
+      <div class="vehicle-info">
+        <div class="vehicle-info-title">Isuzu D-Max</div>
+        <div class="vehicle-info-tag">Flagship Pickup Truck</div>
+      </div>
+    </div>
+    <div class="vehicle-card">
+      <div class="vehicle-placeholder">
+        <div class="vehicle-icon">🏕️</div>
+        <div class="vehicle-label">4x4 Adventure</div>
+      </div>
+      <div class="vehicle-info">
+        <div class="vehicle-info-title">D-Max 4x4</div>
+        <div class="vehicle-info-tag">Off-Road Capability</div>
+      </div>
+    </div>
+    <div class="vehicle-card">
+      <div class="vehicle-placeholder">
+        <div class="vehicle-icon">🚌</div>
+        <div class="vehicle-label">Passenger Bus</div>
+      </div>
+      <div class="vehicle-info">
+        <div class="vehicle-info-title">Isuzu Bus</div>
+        <div class="vehicle-info-tag">Passenger Transport</div>
+      </div>
+    </div>
+    <div class="vehicle-card">
+      <div class="vehicle-placeholder">
+        <div class="vehicle-icon">🚛</div>
+        <div class="vehicle-label">Commercial Truck</div>
+      </div>
+      <div class="vehicle-info">
+        <div class="vehicle-info-title">Isuzu FRR / NPR</div>
+        <div class="vehicle-info-tag">Commercial Heavy-Duty</div>
+      </div>
+    </div>
+    <div class="vehicle-card">
+      <div class="vehicle-placeholder">
+        <div class="vehicle-icon">🪨</div>
+        <div class="vehicle-label">Tipper Truck</div>
+      </div>
+      <div class="vehicle-info">
+        <div class="vehicle-info-title">Isuzu Tipper</div>
+        <div class="vehicle-info-tag">Construction & Mining</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-tag" style="border-left:none;border-right:3px solid var(--red);padding-left:0;padding-right:10px;">Why Choose Us</div>
+  <h2 class="section-title">The <span>Henry Isuzu</span> Advantage</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="why-icon">🏆</span>
+      <div class="why-title">Authorised Dealer</div>
+      <p class="why-desc">Fully certified Isuzu partner — peace of mind with every purchase.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">💳</span>
+      <div class="why-title">Hire Purchase</div>
+      <p class="why-desc">Flexible financing plans to make your Isuzu accessible today.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">🔍</span>
+      <div class="why-title">Tested & Proven</div>
+      <p class="why-desc">Thorough quality checks on every vehicle before it reaches you.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Zero Regrets</div>
+      <p class="why-desc">A deal you'll be proud of, long after driving off the lot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCE BANNER -->
+<section class="finance" id="finance">
+  <h2 class="finance-title">Drive Today.<br>Pay Flexibly.</h2>
+  <p>We offer hire purchase plans tailored to your budget. No need to wait — get your Isuzu now.</p>
+  <a href="#contact" class="btn btn-white">Enquire About Finance →</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Ready to Find Your <span>Isuzu?</span></h2>
+      <p>Fill in the form and our Isuzu Sales Executive will get back to you with the best deal available.</p>
+      <div class="contact-info">
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">henryisuzu1@gmail.com</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone / WhatsApp</div>
+            <div class="info-value">0729283132</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🚗</div>
+          <div>
+            <div class="info-label">Speciality</div>
+            <div class="info-value">Pickups, Buses & Commercial Trucks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="First Name" required>
+        <input type="text" placeholder="Last Name" required>
+      </div>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Phone Number">
+      <select>
+        <option value="" disabled selected>Vehicle of Interest</option>
+        <option>Isuzu D-Max Pickup</option>
+        <option>Isuzu 4x4</option>
+        <option>Isuzu Passenger Bus</option>
+        <option>Isuzu Commercial Truck (FRR / NPR)</option>
+        <option>Isuzu Tipper Truck</option>
+        <option>Other / Not Sure</option>
+      </select>
+      <select>
+        <option value="" disabled selected>Purchase Type</option>
+        <option>Cash Purchase</option>
+        <option>Hire Purchase / Financing</option>
+        <option>Just Browsing</option>
+      </select>
+      <textarea placeholder="Any questions or specific requirements?"></textarea>
+      <button type="submit" class="btn btn-primary" style="font-size:0.9rem;border:none;cursor:pointer;">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HENRY <span>ISUZU</span></div>
+  <div class="footer-tagline">"A partner that sells zero regrets"</div>
+  <div class="footer-copy">© 2026 Henry Isuzu. All rights reserved.</div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#1a8a1a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.why-item, .pillar, .vehicle-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
